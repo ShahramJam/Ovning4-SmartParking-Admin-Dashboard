@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard för SmartParking med översikt över intäkter, beläggning, senaste aktivitet och felanmälningar.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🅿️</text></svg>">
+
+  <title>SmartParking Admin Dashboard – Tailwind CSS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900">
+
+  <!-- TOPPMENY (HEADER) -->
+  <header class="bg-[#161d2b] text-white px-4 py-3">
+    <div class="flex items-center justify-between">
+      <a href="#" class="text-lg font-bold tracking-tight">SmartParking Admin</a>
+      <button id="menuToggleBtn" type="button" class="md:hidden p-2 rounded border border-slate-600 text-slate-200 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-white" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Öppna eller stäng navigeringsmeny">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- HUVUDLAYOUT (FLEX MED BRYTPUNKTER) -->
+  <div class="flex-1 flex flex-col md:flex-row">
+    
+    <!-- SIDOFÄLT / VÄNSTERMENY (NAV) -->
+    <nav id="sidebarMenu" class="hidden md:block w-full md:w-1/4 lg:w-64 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 p-4" aria-label="Huvudmeny">
+      <ul class="flex flex-col gap-1.5">
+        <li>
+          <a href="#" aria-current="page" class="block px-3 py-2 rounded-md bg-blue-600 text-white font-semibold text-sm">
+            Översikt (Dashboard)
+          </a>
+        </li>
+        <li>
+          <a href="#" class="block px-3 py-2 rounded-md text-slate-800 hover:bg-slate-200 text-sm font-medium">
+            Kameravyer
+          </a>
+        </li>
+        <li>
+          <a href="#" class="block px-3 py-2 rounded-md text-slate-800 hover:bg-slate-200 text-sm font-medium">
+            Prisinställningar
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- HUVUDINNEHÅLL (MAIN) -->
+    <main class="flex-1 p-4 md:p-8">
+      <h1 class="text-xl font-bold text-slate-900 mb-6">Garageplan A – Status</h1>
+
+      <!-- 1. NYCKELTAL (CARDS & BADGES) -->
+      <section aria-label="Nyckeltal" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <!-- Kort 1 -->
+        <div class="bg-white border border-slate-200 border-l-4 border-l-orange-500 rounded-lg shadow-sm p-5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Intäkter idag</h2>
+          <p class="text-2xl font-bold text-slate-900">4 500 kr</p>
+        </div>
+
+        <!-- Kort 2 -->
+        <div class="bg-white border border-slate-200 border-l-4 border-l-blue-600 rounded-lg shadow-sm p-5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Aktuell beläggning</h2>
+          <p class="text-2xl font-bold text-slate-900">87%</p>
+        </div>
+
+        <!-- Kort 3 -->
+        <div class="bg-white border border-slate-200 border-l-4 border-l-red-700 rounded-lg shadow-sm p-5 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Felanmälda rutor</h2>
+            <p class="text-2xl font-bold text-slate-900">1 st</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-bold bg-red-700 text-white">
+            Åtgärd krävs
+          </span>
+        </div>
+      </section>
+
+      <!-- 2. TABELL ÖVER SENASTE PARKERINGAR -->
+      <section aria-labelledby="heading-activity" class="mb-8">
+        <h2 id="heading-activity" class="text-lg font-bold text-slate-900 mb-3">Senaste aktivitet</h2>
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+            <thead class="bg-slate-100 text-slate-800 font-semibold">
+              <tr>
+                <th scope="col" class="px-4 py-3">Reg-nr</th>
+                <th scope="col" class="px-4 py-3">Tidpunkt (In)</th>
+                <th scope="col" class="px-4 py-3">Ruta</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="odd:bg-white even:bg-slate-50 hover:bg-slate-100">
+                <td class="px-4 py-3 font-bold text-slate-900">ABC-123</td>
+                <td class="px-4 py-3 text-slate-700">14:22</td>
+                <td class="px-4 py-3 text-slate-700">Ruta 04</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block px-3 py-0.5 rounded text-xs font-semibold bg-emerald-700 text-white">Aktiv</span>
+                </td>
+              </tr>
+              <tr class="odd:bg-white even:bg-slate-50 hover:bg-slate-100">
+                <td class="px-4 py-3 font-bold text-slate-900">XYZ-987</td>
+                <td class="px-4 py-3 text-slate-700">14:05</td>
+                <td class="px-4 py-3 text-slate-700">Ruta 19</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block px-3 py-0.5 rounded text-xs font-semibold bg-emerald-700 text-white">Aktiv</span>
+                </td>
+              </tr>
+              <tr class="odd:bg-white even:bg-slate-50 hover:bg-slate-100">
+                <td class="px-4 py-3 font-bold text-slate-900">KML-442</td>
+                <td class="px-4 py-3 text-slate-700">13:58</td>
+                <td class="px-4 py-3 text-slate-700">Ruta 12</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block px-3 py-0.5 rounded text-xs font-semibold bg-slate-600 text-white">Avslutad</span>
+                </td>
+              </tr>
+              <tr class="odd:bg-white even:bg-slate-50 hover:bg-slate-100">
+                <td class="px-4 py-3 font-bold text-slate-900">LZX-757</td>
+                <td class="px-4 py-3 text-slate-700">11:23</td>
+                <td class="px-4 py-3 text-slate-700">Ruta 11</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block px-3 py-0.5 rounded text-xs font-semibold bg-emerald-700 text-white">Aktiv</span>
+                </td>
+              </tr>
+              <tr class="odd:bg-white even:bg-slate-50 hover:bg-slate-100">
+                <td class="px-4 py-3 font-bold text-slate-900">ULL-147</td>
+                <td class="px-4 py-3 text-slate-700">10:57</td>
+                <td class="px-4 py-3 text-slate-700">Ruta 01</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block px-3 py-0.5 rounded text-xs font-semibold bg-emerald-700 text-white">Aktiv</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. FELANMÄLAN & ÅTGÄRD -->
+      <section aria-labelledby="heading-faults">
+        <h2 id="heading-faults" class="text-lg font-bold text-slate-900 mb-3">Aktuella felanmälningar</h2>
+        <div class="bg-white border border-slate-200 rounded-lg shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-sm text-slate-800">
+            <strong class="text-red-700 font-bold">Ruta 14:</strong> Laddstolpe ur funktion (Kortslutning).
+          </p>
+          <button id="openModalBtn" type="button" class="self-start sm:self-auto px-4 py-2 rounded-md bg-red-700 hover:bg-red-800 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
+            Markera som åtgärdad
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SIDFOT (FOOTER) -->
+  <footer class="bg-[#161d2b] text-slate-300 text-center py-3 text-xs">
+    &copy; 2026 SmartParking AB &mdash; Internkontroll
+  </footer>
+
+  <!-- MODAL FÖR ÅTGÄRD (WCAG-ANPASSAD MED FOKUSHANTERING) -->
+  <div id="repairModal" role="dialog" aria-modal="true" aria-labelledby="repairModalLabel" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h3 id="repairModalLabel" class="text-lg font-bold text-slate-900">Bekräfta åtgärd</h3>
+        <button id="closeModalX" type="button" class="text-slate-600 hover:text-slate-900 p-1 rounded focus:outline-none focus:ring-2 focus:ring-slate-500" aria-label="Stäng dialogrutan">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="px-5 py-4">
+        <p class="text-sm text-slate-700">Vill du markera denna ruta som reparerad?</p>
+      </div>
+      <div class="flex justify-end gap-2 px-5 py-3 bg-slate-50 border-t border-slate-200">
+        <button id="closeModalBtn" type="button" class="px-4 py-2 rounded-md bg-slate-600 hover:bg-slate-700 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slate-500">
+          Stäng
+        </button>
+        <button id="confirmModalBtn" type="button" class="px-4 py-2 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          Bekräfta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobilmeny-växling
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+
+    menuToggleBtn.addEventListener('click', () => {
+      const isHidden = sidebarMenu.classList.toggle('hidden');
+      menuToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Modal & WCAG-tangentbordsfokus (Nivå 2)
+    const repairModal = document.getElementById('repairModal');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModalX = document.getElementById('closeModalX');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const confirmModalBtn = document.getElementById('confirmModalBtn');
+
+    function openModal() {
+      repairModal.classList.remove('hidden');
+      closeModalBtn.focus(); // Flyttar fokus in i modalen (Nivå 2-krav)
+    }
+
+    function closeModal() {
+      repairModal.classList.add('hidden');
+      openModalBtn.focus(); // Återställer fokus till knappen som öppnade modalen
+    }
+
+    openModalBtn.addEventListener('click', openModal);
+    closeModalX.addEventListener('click', closeModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    confirmModalBtn.addEventListener('click', closeModal);
+
+    // Stäng modalen med Escape-tangenten
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !repairModal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
