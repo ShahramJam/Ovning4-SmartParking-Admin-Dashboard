@@ -35,4 +35,4 @@ En responsiv och tillgänglig adminpanel för **SmartParking** byggd enligt spec
 
 1. Ladda ner valfri `.html`-fil.
 2. Öppna filen direkt i din webbläsare eller starta en lokal utvecklingsserver (t.ex. med VS Code *Live Server* eller `npx serve`).
-3. Kör **Lighthouse** i Chrome DevTools (`F12` → fliken **Lighthouse**) för att verifiera poängen.
+3. Kör **Lighthouse** i Chrome DevTools (`F12` → fliken **Lighthouse**) för att verifiera poängen
